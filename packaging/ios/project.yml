@@ -1,0 +1,103 @@
+name: RecordLabs
+options:
+  bundleIdPrefix: com.recordlabs
+  deploymentTarget:
+    iOS: "15.0"
+settings:
+  base:
+    MARKETING_VERSION: "0.2.5"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  RecordLabs:
+    type: application
+    platform: iOS
+    sources:
+      - path: src
+      - path: Assets.xcassets
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: Record Labs
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleURLTypes:
+          - CFBundleURLName: com.recordlabs.rust.ios.discord
+            CFBundleURLSchemes:
+              - recordlabsdiscord
+        UILaunchScreen: {}
+        UIStatusBarStyle: UIStatusBarStyleLightContent
+        UIViewControllerBasedStatusBarAppearance: false
+        UIRequiresFullScreen: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        CADisableMinimumFrameDurationOnPhone: true
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        NSBonjourServices:
+          - _recordlabs._tcp
+        NSLocalNetworkUsageDescription: Record Labs Connect finds your computers and phones on this Wi-Fi so you can play music on them and control them from here.
+        NSMicrophoneUsageDescription: Record Labs listens for a few seconds to recognize the song playing around you.
+        UIBackgroundModes:
+          - audio
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.recordlabs.rust.ios
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ENABLE_BITCODE: NO
+        CLANG_ENABLE_OBJC_ARC: YES
+        LIBRARY_SEARCH_PATHS:
+          - $(SRCROOT)/../../target/aarch64-apple-ios/release
+        OTHER_LDFLAGS:
+          - -lrecord_labs_ios
+          - -lc++
+          - -lz
+          - -framework
+          - UIKit
+          - -framework
+          - Foundation
+          - -framework
+          - QuartzCore
+          - -framework
+          - CoreGraphics
+          - -framework
+          - CoreFoundation
+          - -framework
+          - CoreMotion
+          - -framework
+          - CoreText
+          - -framework
+          - Metal
+          - -framework
+          - AVFoundation
+          - -framework
+          - AudioToolbox
+          - -framework
+          - CoreAudio
+          - -framework
+          - Security
+          - -framework
+          - SystemConfiguration
+          - -framework
+          - CFNetwork
+          - -framework
+          - WebKit
+          - -framework
+          - CoreMedia
+          - -framework
+          - CoreVideo
+          - -framework
+          - AuthenticationServices
+          - -framework
+          - MediaPlayer
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGN_IDENTITY: ""

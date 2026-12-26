@@ -1,0 +1,11 @@
+[ar:Artist]
+[ti:Title]
+[al:Album]
+[by:me]
+[offset:+100]
+[length:03:20]
+[00:01.00]First line
+[00:05.50]Second line
+[01:02.345]Third: three-digit ms
+[100:00.00]Minutes over 99
+[00:07:25]Colon before fraction

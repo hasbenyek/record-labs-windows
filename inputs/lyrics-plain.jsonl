@@ -1,0 +1,4 @@
+{"name": "pl-standard", "args": ["lyrics", "plain"], "stdin": "[ar:Artist]\n[ti:Song]\n[00:01.00]First\n[01:02.50]Second\n[02:03.125]Third"}
+{"name": "pl-missing-colon", "args": ["lyrics", "plain"], "stdin": "[10.5]No colon uses whole\n[abc]Non numeric\n[:05.0]Empty min"}
+{"name": "pl-blank-and-crlf", "args": ["lyrics", "plain"], "stdin": "\r\n[00:01.00]  \r\n[00:02.00]　Trimmed \r[00:03.00]After CR\nno brackets"}
+{"name": "pl-empty", "args": ["lyrics", "plain"], "stdin": ""}

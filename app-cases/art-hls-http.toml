@@ -1,0 +1,4 @@
+bin.name = "rl-core-cli"
+args = ["artwork", "hls"]
+status.code = 0
+fs.sandbox = true

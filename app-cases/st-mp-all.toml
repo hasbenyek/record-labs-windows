@@ -1,0 +1,4 @@
+bin.name = "rl-core-cli"
+args = ["store", "most-played"]
+status.code = 0
+fs.sandbox = true

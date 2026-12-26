@@ -1,0 +1,44 @@
+[package]
+name = "rl-ui"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Record Labs Pure Rust Desktop UI (`Iced 0.14` + WGSL Liquid Glass & Ambient OKLab shaders)"
+
+[lib]
+name = "rl_ui"
+
+[[bin]]
+name = "record-labs-spike"
+path = "src/bin/record_labs_spike.rs"
+
+[dependencies]
+bytemuck = { version = "1", features = ["derive"] }
+iced = { version = "0.14", features = ["wgpu", "image", "svg", "canvas", "advanced"] }
+iced_graphics = "0.14"
+iced_winit = "0.14"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
+rl-cache = { path = "../rl-cache" }
+rl-connect = { path = "../rl-connect" }
+rl-core = { path = "../rl-core" }
+rl-jvm = { path = "../rl-jvm" }
+rl-lyrics = { path = "../../rl-lyrics" }
+rl-media = { path = "../rl-media" }
+rl-platform = { path = "../rl-platform" }
+rl-recognize = { path = "../rl-recognize" }
+rl-social = { path = "../rl-social" }
+rl-store = { path = "../rl-store" }
+rl-stream = { path = "../rl-stream" }
+rl-update = { path = "../rl-update" }
+rl-ytm = { path = "../rl-ytm" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+skrifa = { version = "0.44", default-features = false, features = ["std"] }
+ureq = "3"
+url = "2"
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+iced_wgpu = "0.14"

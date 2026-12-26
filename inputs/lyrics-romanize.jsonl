@@ -1,0 +1,20 @@
+{"name": "rm-latin-only", "args": ["lyrics", "romanize"], "stdin": "Hello world 123"}
+{"name": "rm-empty", "args": ["lyrics", "romanize"], "stdin": ""}
+{"name": "rm-ja-test", "args": ["lyrics", "romanize"], "stdin": "咳き込める重圧と"}
+{"name": "rm-ja-common", "args": ["lyrics", "romanize"], "stdin": "君の名は。ありがとう！"}
+{"name": "rm-ja-sokuon", "args": ["lyrics", "romanize"], "stdin": "怒って待っている"}
+{"name": "rm-ja-katakana", "args": ["lyrics", "romanize"], "stdin": "コンサートとパーティー"}
+{"name": "rm-ko-basic", "args": ["lyrics", "romanize"], "stdin": "사랑해 너를"}
+{"name": "rm-zh-basic", "args": ["lyrics", "romanize"], "stdin": "后来 我爱你"}
+{"name": "rm-ru-basic", "args": ["lyrics", "romanize"], "stdin": "привет мир"}
+{"name": "rm-el-basic", "args": ["lyrics", "romanize"], "stdin": "Καλημέρα κόσμε"}
+{"name": "rm-mixed", "args": ["lyrics", "romanize"], "stdin": "Hello 夢を見ていた world"}
+{"name": "rw-ja-test", "args": ["lyrics", "romanize-words"], "stdin": "咳き込める重圧と"}
+{"name": "rw-ja-sokuon", "args": ["lyrics", "romanize-words"], "stdin": "怒って待っている"}
+{"name": "rw-ko-basic", "args": ["lyrics", "romanize-words"], "stdin": "사랑해 너를"}
+{"name": "rw-zh-basic", "args": ["lyrics", "romanize-words"], "stdin": "后来 我爱你"}
+{"name": "rw-ru-basic", "args": ["lyrics", "romanize-words"], "stdin": "привет мир"}
+{"name": "rw-latin-only", "args": ["lyrics", "romanize-words"], "stdin": "Just English"}
+{"name": "hh-basic", "args": ["lyrics", "hans-hant"], "stdin": "后来 发现 音乐 梦想"}
+{"name": "hh-already-trad", "args": ["lyrics", "hans-hant"], "stdin": "後來 發現 音樂"}
+{"name": "hh-latin", "args": ["lyrics", "hans-hant"], "stdin": "Hello 123"}

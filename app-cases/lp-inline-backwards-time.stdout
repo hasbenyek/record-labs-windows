@@ -1,0 +1,1 @@
+{"startMs":1000,"text":"late early end","words":[{"text":"late","startMs":2000,"endMs":2040,"trailingSpace":true},{"text":"early","startMs":1000,"endMs":3000,"trailingSpace":true},{"text":"end","startMs":3000,"endMs":3800,"trailingSpace":false}],"agent":null,"isBackground":false,"endMs":3800}

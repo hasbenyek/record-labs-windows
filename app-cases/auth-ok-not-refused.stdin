@@ -1,0 +1,1 @@
+{"cookie": "A=1; B=two=eq", "origin": "https://music.youtube.com", "timestampSec": 1700000020, "plain": false, "setCookies": ["B=updated; Path=/", "NOEQ"], "response": {"error": {"code": 404, "status": "NOT_FOUND"}}}

@@ -1,0 +1,1 @@
+{"playerHash":"4eba6e0b","hasQArrayObfuscation":false,"sigInfo":{"name":"sFunc","constantArg":null},"nFuncInfo":null,"signatureTimestamp":20456,"parsedCipher":{"s":"val","sp":"lsig","url":"https://ex.com/playback?a=1"},"extractedN":"n1","replacedUrl":"https://ex.com/playback?a=1&n=n2"}

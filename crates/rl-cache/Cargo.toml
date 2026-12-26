@@ -1,0 +1,17 @@
+[package]
+name = "rl-cache"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Record Labs audio disk prefetch cache, offline chunked downloader, loopback range proxy, artwork cache, and container sniffer"
+
+[dependencies]
+regex = "1"
+rl-core = { path = "../rl-core" }
+rl-jvm = { path = "../rl-jvm" }
+rl-store = { path = "../rl-store" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ureq = "3"
+url = "2"
+uuid = { version = "1", features = ["v4"] }

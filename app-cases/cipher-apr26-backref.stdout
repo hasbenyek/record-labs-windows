@@ -1,0 +1,1 @@
+{"playerHash":"deadbeef","hasQArrayObfuscation":false,"sigInfo":{"name":"hJ","constantArg":17},"nFuncInfo":{"name":"goodFn","arrayIndex":1},"signatureTimestamp":20333,"parsedCipher":{"s":"SIG99","sp":"signature","url":"https://example.com/p?itag=140"},"extractedN":"nOld","replacedUrl":"https://cdn.example/videoplayback?itag=251&n=nNew_99"}

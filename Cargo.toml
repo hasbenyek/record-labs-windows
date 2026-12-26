@@ -1,0 +1,38 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/rl-jvm",
+    "rl-lyrics",
+    "crates/rl-core",
+    "crates/rl-media",
+    "crates/rl-recognize",
+    "crates/rl-store",
+    "crates/rl-social",
+    "crates/rl-stream",
+    "crates/rl-update",
+    "crates/rl-ytm",
+    "crates/rl-cache",
+    "crates/rl-connect",
+    "crates/rl-platform",
+    "crates/rl-ui",
+    "crates/rl-uniffi",
+    "desktop",
+    "app",
+    "android-entry",
+    "ios-entry",
+]
+
+[patch.crates-io]
+cryoglyph = { path = "vendor/cryoglyph" }
+iced_wgpu = { path = "vendor/iced_wgpu" }
+iced_winit = { path = "vendor/iced_winit" }
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
+
+[profile.release.package.rl-media]
+opt-level = 3

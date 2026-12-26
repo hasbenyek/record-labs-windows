@@ -1,0 +1,3 @@
+{"startMs":1000,"text":"main","words":[],"agent":"V2","isBackground":false,"endMs":null}
+{"startMs":2000,"text":"backing","words":[],"agent":"V2","isBackground":true,"endMs":null}
+{"startMs":3000,"text":"after bg","words":[],"agent":"V2","isBackground":true,"endMs":null}

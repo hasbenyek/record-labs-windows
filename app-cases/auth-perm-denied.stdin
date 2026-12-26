@@ -1,0 +1,1 @@
+{"cookie": "__Secure-3PAPISID=only3", "origin": "https://music.youtube.com", "timestampSec": 1700000010, "plain": false, "setCookies": ["SAPISID=added; Path=/"], "response": {"error": {"code": 200, "status": "PERMISSION_DENIED"}}}

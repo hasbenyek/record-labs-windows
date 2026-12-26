@@ -1,0 +1,4 @@
+bin.name = "rl-core-cli"
+args = ["cache", "helpers"]
+status.code = 0
+fs.sandbox = true

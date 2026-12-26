@@ -1,0 +1,1 @@
+{"startMs":1000,"text":"big next","words":[{"text":"big","startMs":9223372036854775807,"endMs":-9223372036854775309,"trailingSpace":true},{"text":"next","startMs":-9223372036854775808,"endMs":9223372036854775807,"trailingSpace":false}],"agent":null,"isBackground":false,"endMs":9223372036854775807}

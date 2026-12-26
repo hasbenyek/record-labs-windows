@@ -1,0 +1,4 @@
+bin.name = "rl-core-cli"
+args = ["ytm", "search-item"]
+status.code = 0
+fs.sandbox = true

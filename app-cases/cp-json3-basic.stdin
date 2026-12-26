@@ -1,0 +1,1 @@
+{"events": [{"tStartMs": 2000, "dDurationMs": 1500, "segs": [{"utf8": "second"}]}, {"tStartMs": 500, "dDurationMs": 1000, "segs": [{"utf8": "<b>first</b>\n&amp;"}]}, {"tStartMs": 4000, "dDurationMs": 0, "segs": [{"utf8": "zero dur"}]}, {"tStartMs": 5000, "dDurationMs": 1000, "segs": [{"utf8": "   "}]}]}

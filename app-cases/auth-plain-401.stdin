@@ -1,0 +1,1 @@
+{"cookie": "PREF=f1=50000000; SAPISID=secret123; __Secure-1PAPISID=p1; SID=keep", "origin": "https://music.youtube.com", "timestampSec": 1700000000, "plain": true, "setCookies": ["SAPISID=newSecret; Path=/; HttpOnly", "PREF=gone; max-age=0; Path=/", "EMPTY=; Path=/", "HSID=hs99; Secure"], "response": {"error": {"code": 401, "status": "UNAUTHENTICATED"}}}

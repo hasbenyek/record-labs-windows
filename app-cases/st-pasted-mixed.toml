@@ -1,0 +1,4 @@
+bin.name = "rl-core-cli"
+args = ["store", "migration-pasted"]
+status.code = 0
+fs.sandbox = true

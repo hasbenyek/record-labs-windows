@@ -1,0 +1,13 @@
+<svg width="277" height="275" viewBox="0 0 277 275" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<rect x="2" width="273" height="273" rx="56" fill="#D5C1C1" fill-opacity="0.31"/>
+<use xlink:href="#stroke0_0_1" fill="#171614"/>
+<use xlink:href="#stroke0_0_1" fill="url(#paint0_linear_0_1)" fill-opacity="0.2"/>
+<rect width="277" height="275" rx="61" fill="white" fill-opacity="0.1"/>
+<defs>
+<linearGradient id="paint0_linear_0_1" x1="173.917" y1="117.146" x2="76" y2="81.2083" gradientUnits="userSpaceOnUse">
+<stop/>
+<stop offset="1" stop-color="#666666"/>
+</linearGradient>
+<path id="stroke0_0_1" d="M76 51H176V76H76V51ZM76 76H101V101H76V76ZM176 76H201V101H176V76ZM76 101H101V126H76V101ZM176 101H201V126H176V101ZM76 126H176V151H76V126ZM76 151H101V176H76V151ZM126 151H151V176H126V151ZM76 176H101V201H76V176ZM151 176H176V201H151V176ZM76 201H101V226H76V201ZM176 201H201V226H176V201Z"/>
+</defs>
+</svg>

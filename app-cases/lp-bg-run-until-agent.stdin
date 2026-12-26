@@ -1,0 +1,6 @@
+[00:01.00]{agent:v1}lead
+[00:02.00]{bg}(first bg)
+[00:03.00](second bg)
+[00:04.00](third bg)
+[00:05.00]{agent:v2}new lead
+[00:06.00]plain after

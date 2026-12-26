@@ -1,0 +1,3 @@
+{"startMs":1000,"text":"lead line","words":[],"agent":"v2","isBackground":false,"endMs":null}
+{"startMs":1500,"text":"ooh yeah","words":[{"text":"ooh","startMs":1500,"endMs":2000,"trailingSpace":true},{"text":"yeah","startMs":2000,"endMs":2800,"trailingSpace":false}],"agent":"v2","isBackground":true,"endMs":2800}
+{"startMs":3000,"text":"next lead","words":[],"agent":"v2","isBackground":true,"endMs":null}

@@ -1,0 +1,62 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+  <Package
+      Name="Record Labs"
+      Manufacturer="Record Labs"
+      Version="0.2.5"
+      UpgradeCode="8D865BCE-0B1F-4EE0-A85D-81D53B6F70A2"
+      Scope="perUser">
+    <MajorUpgrade
+        AllowSameVersionUpgrades="yes"
+        DowngradeErrorMessage="A newer version of Record Labs is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+    <Icon Id="RecordLabsIcon.ico" SourceFile="..\..\assets\icons\record-labs-icon.ico" />
+    <Property Id="ARPPRODUCTICON" Value="RecordLabsIcon.ico" />
+    <WixVariable Id="WixUILicenseRtf" Value="License.rtf" />
+    <ui:WixUI Id="WixUI_InstallDir" InstallDirectory="INSTALLFOLDER" />
+
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="INSTALLFOLDER" Name="Record Labs">
+        <Component Id="MainExecutable" Guid="B7F2E27D-2D10-4D62-97C5-6E6F9E0F7101">
+          <File Id="RecordLabsExe" Source="..\..\target\release\record-labs.exe" KeyPath="yes" />
+          <File Id="RecordLabsIco" Source="..\..\assets\icons\record-labs-icon.ico" />
+        </Component>
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="AppMenuFolder" Name="Record Labs">
+        <Component Id="StartMenuShortcut" Guid="A9149A7C-9516-4E31-8FA4-3F4B0C208902">
+          <Shortcut
+              Id="RecordLabsStartShortcut"
+              Name="Record Labs"
+              Description="Record Labs — Pure Rust Music Player"
+              Target="[INSTALLFOLDER]record-labs.exe"
+              WorkingDirectory="INSTALLFOLDER"
+              Icon="RecordLabsIcon.ico" />
+          <RemoveFolder Id="CleanAppMenuFolder" On="uninstall" />
+          <RegistryValue Root="HKCU" Key="Software\RecordLabs\Desktop" Name="installed" Type="integer" Value="1" KeyPath="yes" />
+        </Component>
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="DesktopFolder">
+      <Component Id="DesktopShortcutComp" Guid="D1C8431B-6C5B-45B9-B4AF-20B794C09E03">
+        <Shortcut
+            Id="RecordLabsDesktopShortcut"
+            Name="Record Labs"
+            Description="Record Labs — Pure Rust Music Player"
+            Target="[INSTALLFOLDER]record-labs.exe"
+            WorkingDirectory="INSTALLFOLDER"
+            Icon="RecordLabsIcon.ico" />
+        <RegistryValue Root="HKCU" Key="Software\RecordLabs\Desktop" Name="desktop_shortcut" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </StandardDirectory>
+
+    <Feature Id="ProductFeature" Title="Record Labs" Level="1">
+      <ComponentRef Id="MainExecutable" />
+      <ComponentRef Id="StartMenuShortcut" />
+      <ComponentRef Id="DesktopShortcutComp" />
+    </Feature>
+  </Package>
+</Wix>

@@ -1,0 +1,4 @@
+bin.name = "rl-core-cli"
+args = ["social", "discord-payload"]
+status.code = 0
+fs.sandbox = true

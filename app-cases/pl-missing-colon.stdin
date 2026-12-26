@@ -1,0 +1,3 @@
+[10.5]No colon uses whole
+[abc]Non numeric
+[:05.0]Empty min

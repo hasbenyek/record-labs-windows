@@ -1,0 +1,10 @@
+[package]
+name = "rl-recognize"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Record Labs Shazam-compatible acoustic fingerprint generator, ported from SongSignature.kt"
+
+[dependencies]
+base64 = "0.22"
+serde = { version = "1", features = ["derive"] }

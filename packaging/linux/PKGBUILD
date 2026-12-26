@@ -1,0 +1,37 @@
+# Maintainer: Record Labs <hasbenyek@users.noreply.github.com>
+# Source-built PKGBUILD for Arch Linux.
+pkgname=record-labs
+pkgver=0.2.5
+pkgrel=1
+pkgdesc="Record Labs Pure Rust Music Player (Iced 0.14 + wgpu + symphonia + MPRIS2)"
+arch=('x86_64' 'aarch64')
+url="https://github.com/hasbenyek/record-labs-windows"
+license=('custom')
+depends=('alsa-lib' 'libxkbcommon' 'wayland' 'libx11' 'vulkan-icd-loader' 'xdg-utils')
+makedepends=('cargo' 'pkgconf')
+optdepends=(
+  'ffmpeg: music video and animated artwork playback'
+  'pipewire-alsa: shared microphone access for song recognition with PipeWire'
+  'pulseaudio-alsa: shared microphone access for song recognition with PulseAudio'
+  'zenity: GTK file chooser dialogs'
+  'kdialog: KDE file chooser dialogs'
+)
+options=('!lto')
+
+build() {
+  cd "$startdir/../.."
+  cargo build --release --locked -p desktop --bin record-labs
+}
+
+package() {
+  cd "$startdir/../.."
+  install -Dm755 "target/release/record-labs" "$pkgdir/usr/bin/record-labs"
+  install -Dm644 "packaging/linux/record-labs.desktop" "$pkgdir/usr/share/applications/record-labs.desktop"
+  install -Dm644 "packaging/linux/record-labs-connect.xml" "$pkgdir/usr/lib/firewalld/services/record-labs-connect.xml"
+  for size in 64x64 128x128 256x256 512x512; do
+    install -Dm644 "assets/icons/hicolor/$size/record-labs.png" \
+      "$pkgdir/usr/share/icons/hicolor/$size/apps/record-labs.png"
+  done
+  install -dm755 "$pkgdir/usr/share/record-labs"
+  echo aur > "$pkgdir/usr/share/record-labs/package-type"
+}

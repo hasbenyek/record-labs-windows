@@ -1,0 +1,151 @@
+name: Build macOS Preview DMGs
+
+on:
+  push:
+    branches:
+      - rust-macos-preview
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-macos-x64:
+    runs-on: macos-15-intel
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo & x64 target
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target/release
+          key: macos-x64-${{ hashFiles('Cargo.lock') }}
+          restore-keys: |
+            macos-x64-
+
+      - name: Download static ffmpeg for macOS (x64)
+        run: |
+          mkdir -p "$RUNNER_TEMP/ffmpeg"
+          URL="https://github.com/eugeneware/ffmpeg-static/releases/download/b6.1.1/ffmpeg-darwin-x64.gz"
+          curl -fsSL --retry 3 "$URL" -o "$RUNNER_TEMP/ffmpeg/ffmpeg.gz"
+          gunzip -f "$RUNNER_TEMP/ffmpeg/ffmpeg.gz"
+          chmod +x "$RUNNER_TEMP/ffmpeg/ffmpeg"
+          file "$RUNNER_TEMP/ffmpeg/ffmpeg"
+          "$RUNNER_TEMP/ffmpeg/ffmpeg" -version | head -n 2
+          "$RUNNER_TEMP/ffmpeg/ffmpeg" -protocols | grep -qE '\bhttps\b'
+          "$RUNNER_TEMP/ffmpeg/ffmpeg" -protocols | grep -qE '\bhttp\b'
+          echo "FFMPEG_BIN=$RUNNER_TEMP/ffmpeg/ffmpeg" >> "$GITHUB_ENV"
+          echo "REQUIRE_BUNDLED_FFMPEG=1" >> "$GITHUB_ENV"
+
+      - name: Build macOS x64 app bundle & drag-and-drop DMG
+        run: bash packaging/macos/build-macos-bundle.sh
+
+      - name: Verify macOS x64 bundle & drag-and-drop DMG
+        run: |
+          test -d "dist/Record Labs.app"
+          grep -q "Record Labs for macOS" "dist/Record Labs.app/Contents/Info.plist"
+          test -x "dist/Record Labs.app/Contents/MacOS/ffmpeg"
+          dmg="$(find dist -maxdepth 1 -name '*-x86_64.dmg' | head -n 1)"
+          test -n "$dmg"
+          ls -lh "$dmg"
+          mnt="$(mktemp -d /tmp/rl-verify-x64.XXXXXX)"
+          hdiutil attach -nobrowse -noautoopen -readonly -mountpoint "$mnt" "$dmg" >/dev/null
+          test -d "$mnt/Record Labs.app"
+          test -L "$mnt/Applications"
+          hdiutil detach "$mnt" -quiet || hdiutil detach "$mnt" -force -quiet
+          rmdir "$mnt" || true
+          "dist/Record Labs.app/Contents/MacOS/record-labs" --self-test || true
+
+      - name: Stage x64 DMG
+        run: |
+          mkdir -p out
+          dmg="$(find dist -maxdepth 1 -name '*-x86_64.dmg' | head -n 1)"
+          test -n "$dmg"
+          cp "$dmg" "out/RecordLabs-0.2.5-rust-macos-x64.dmg"
+          ls -lh out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-x64-dmg
+          path: out/*.dmg
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+
+  build-macos-arm64:
+    runs-on: macos-15-intel
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin
+
+      - name: Cache Cargo & arm64 target
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target/aarch64-apple-darwin
+          key: macos-arm64-${{ hashFiles('Cargo.lock') }}
+          restore-keys: |
+            macos-arm64-
+
+      - name: Download static ffmpeg for macOS (arm64)
+        run: |
+          mkdir -p "$RUNNER_TEMP/ffmpeg"
+          URL="https://github.com/eugeneware/ffmpeg-static/releases/download/b6.1.1/ffmpeg-darwin-arm64.gz"
+          curl -fsSL --retry 3 "$URL" -o "$RUNNER_TEMP/ffmpeg/ffmpeg.gz"
+          gunzip -f "$RUNNER_TEMP/ffmpeg/ffmpeg.gz"
+          chmod +x "$RUNNER_TEMP/ffmpeg/ffmpeg"
+          info="$(file "$RUNNER_TEMP/ffmpeg/ffmpeg")"
+          echo "$info"
+          echo "$info" | grep -qi "arm64"
+          echo "RUST_TARGET=aarch64-apple-darwin" >> "$GITHUB_ENV"
+          echo "FFMPEG_BIN=$RUNNER_TEMP/ffmpeg/ffmpeg" >> "$GITHUB_ENV"
+          echo "REQUIRE_BUNDLED_FFMPEG=1" >> "$GITHUB_ENV"
+
+      - name: Build macOS arm64 app bundle & drag-and-drop DMG (cross-compiled)
+        run: bash packaging/macos/build-macos-bundle.sh
+
+      - name: Verify macOS arm64 bundle & drag-and-drop DMG
+        run: |
+          test -d "dist/Record Labs.app"
+          grep -q "Record Labs for macOS" "dist/Record Labs.app/Contents/Info.plist"
+          test -x "dist/Record Labs.app/Contents/MacOS/record-labs"
+          test -x "dist/Record Labs.app/Contents/MacOS/ffmpeg"
+          file "dist/Record Labs.app/Contents/MacOS/record-labs" | grep -qi "arm64"
+          file "dist/Record Labs.app/Contents/MacOS/ffmpeg" | grep -qi "arm64"
+          dmg="$(find dist -maxdepth 1 -name '*-arm64.dmg' | head -n 1)"
+          test -n "$dmg"
+          ls -lh "$dmg"
+          mnt="$(mktemp -d /tmp/rl-verify-arm64.XXXXXX)"
+          hdiutil attach -nobrowse -noautoopen -readonly -mountpoint "$mnt" "$dmg" >/dev/null
+          test -d "$mnt/Record Labs.app"
+          test -L "$mnt/Applications"
+          hdiutil detach "$mnt" -quiet || hdiutil detach "$mnt" -force -quiet
+          rmdir "$mnt" || true
+
+      - name: Stage arm64 DMG
+        run: |
+          mkdir -p out
+          dmg="$(find dist -maxdepth 1 -name '*-arm64.dmg' | head -n 1)"
+          test -n "$dmg"
+          cp "$dmg" "out/RecordLabs-0.2.5-rust-macos-arm64.dmg"
+          ls -lh out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-arm64-dmg
+          path: out/*.dmg
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7

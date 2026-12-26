@@ -1,0 +1,6 @@
+[package]
+name = "rl-jvm"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Kotlin/JVM string, regex, number, and UTF-16 parity helpers (ADR-007)"

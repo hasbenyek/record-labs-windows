@@ -1,0 +1,1 @@
+{"playerHash":"9c249f6f","hasQArrayObfuscation":true,"sigInfo":{"name":"xy","constantArg":48},"nFuncInfo":{"name":"nFn","arrayIndex":2},"signatureTimestamp":20145,"parsedCipher":{"s":"abc+123","sp":"sig","url":"https://example.com/vp?n=oldVal&itag=251"},"extractedN":"abc/def","replacedUrl":"https://cdn.example/videoplayback?n=new%2BN%2F1&itag=251"}

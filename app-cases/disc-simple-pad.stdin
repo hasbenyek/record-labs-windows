@@ -1,0 +1,1 @@
+{"template": "{artist.name} / {album.name}", "id": "", "title": "X", "artist": " ", "album": "", "fitText": "X", "fitMax": 128, "display": 2, "simple": true, "details": "X⠀", "state": "Unknown Artist", "largeImage": null, "largeText": null, "buttonLabel": "Should Omitted", "buttonUrl": "https://example.com", "startMs": null, "endMs": null}

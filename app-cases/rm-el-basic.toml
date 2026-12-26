@@ -1,0 +1,4 @@
+bin.name = "rl-core-cli"
+args = ["lyrics", "romanize"]
+status.code = 0
+fs.sandbox = true
