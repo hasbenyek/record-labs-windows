@@ -1,0 +1,1 @@
+{"startMs":1000,"text":"x y z w","words":[{"text":"y","startMs":1000,"endMs":1500,"trailingSpace":true},{"text":"z","startMs":1000,"endMs":2000,"trailingSpace":true},{"text":"w","startMs":0,"endMs":9223372036854775807,"trailingSpace":false}],"agent":null,"isBackground":false,"endMs":9223372036854775807}

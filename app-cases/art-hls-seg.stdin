@@ -1,0 +1,1 @@
+{"master": "#EXTM3U\n#EXT-X-STREAM-INF:RESOLUTION=1080x1080,CODECS=\"hvc1\"\nh.m3u8", "media": "#EXTM3U\n#EXTINF:2.0,\nseg1.mp4?x=2\n#EXTINF:3.0,\nseg2.m4s\n", "url": "HTTPS://is1-ssl.mzstatic.com/a.mp4"}

@@ -1,0 +1,12 @@
+[package]
+name = "rl-core"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Record Labs core models, StreamIndex HLS builder, playback effects, color extraction, and search ranking"
+
+[dependencies]
+regex = "1"
+rl-jvm = { path = "../rl-jvm" }
+serde = { version = "1", features = ["derive"] }
+unicode-normalization = "0.1"

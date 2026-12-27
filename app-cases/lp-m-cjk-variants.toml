@@ -1,0 +1,4 @@
+bin.name = "rl-core-cli"
+args = ["lyrics", "provider-match"]
+status.code = 0
+fs.sandbox = true

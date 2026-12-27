@@ -1,0 +1,8 @@
+{
+  "schema": "rust-anything/front-door@1",
+  "name": "rl-core-cli",
+  "commands": [
+    "lyrics"
+  ],
+  "units": []
+}

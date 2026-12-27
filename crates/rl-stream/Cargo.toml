@@ -1,0 +1,20 @@
+[package]
+name = "rl-stream"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Record Labs cipher deobfuscation (player.js extraction + Boa JS runtime), InnerTube stream race resolver, and fragmented MP4 music video stream server"
+
+[dependencies]
+boa_engine = "0.21"
+md5 = "0.8"
+regex = "1"
+rl-cache = { path = "../rl-cache" }
+rl-core = { path = "../rl-core" }
+rl-jvm = { path = "../rl-jvm" }
+rl-ytm = { path = "../rl-ytm" }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+ureq = "3"
+url = "2"
+uuid = { version = "1", features = ["v4"] }

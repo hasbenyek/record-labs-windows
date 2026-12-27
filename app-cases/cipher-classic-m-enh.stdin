@@ -1,0 +1,1 @@
+{"playerJs": "var z=0; m=sigFn(decodeURIComponent(h.s)); nTr=function(a){return \"enhanced_except_123\"};", "knownHash": null, "signatureCipher": "", "sampleUrl": "https://ex.com/?foo=1&n=tok", "newN": "tok2"}

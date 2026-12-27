@@ -1,0 +1,1 @@
+{"playerJs": "if(c&&a.set(\"sig\",encodeURIComponent(sFunc(x)))){}; \"signatureTimestamp\":\"20456\";", "knownHash": null, "signatureCipher": "s=val&sp=lsig&url=https%3A%2F%2Fex.com%2Fplayback%3Fa%3D1", "sampleUrl": "https://ex.com/playback?a=1&n=n1", "newN": "n2"}

@@ -1,0 +1,4 @@
+bin.name = "rl-core-cli"
+args = ["lyrics", "👍🏽 thumbs"]
+status.code = 2
+fs.sandbox = true

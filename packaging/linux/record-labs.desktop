@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Record Labs
+GenericName=Music Player
+Comment=Record Labs Pure Rust Music Player
+Exec=record-labs %U
+Icon=record-labs
+Terminal=false
+Categories=AudioVideo;Audio;Player;Music;
+Keywords=Music;Audio;YouTube Music;Lyrics;Player;
+StartupWMClass=record-labs
+X-GNOME-UsesNotifications=true

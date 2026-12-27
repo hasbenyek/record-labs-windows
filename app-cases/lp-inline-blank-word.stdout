@@ -1,0 +1,1 @@
+{"startMs":1000,"text":"a b","words":[{"text":"a","startMs":1000,"endMs":1400,"trailingSpace":true},{"text":"b","startMs":1800,"endMs":2600,"trailingSpace":false}],"agent":null,"isBackground":false,"endMs":2600}

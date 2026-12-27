@@ -1,0 +1,28 @@
+[package]
+name = "rl-media"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Record Labs media processing: captions, Opus alignment, and pure Rust audio engine"
+
+[features]
+default = ["desktop-audio"]
+desktop-audio = [
+    "dep:cpal",
+    "dep:rl-cache",
+    "dep:symphonia",
+    "dep:symphonia-opus",
+    "dep:ureq",
+]
+
+[dependencies]
+cpal = { version = "0.18", optional = true }
+regex = "1"
+rl-cache = { path = "../rl-cache", optional = true }
+rl-core = { path = "../rl-core" }
+rl-jvm = { path = "../rl-jvm" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+symphonia = { version = "0.6", features = ["all"], optional = true }
+symphonia-opus = { version = "0.1", optional = true }
+ureq = { version = "3", optional = true }

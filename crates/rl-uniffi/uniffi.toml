@@ -1,0 +1,8 @@
+[bindings.kotlin]
+package_name = "com.recordlabs.core"
+cdylib_name = "rl_uniffi"
+
+[bindings.swift]
+module_name = "RecordLabsCore"
+ffi_module_name = "RecordLabsCoreFFI"
+cdylib_name = "rl_uniffi"

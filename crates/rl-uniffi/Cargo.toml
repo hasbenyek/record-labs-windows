@@ -1,0 +1,29 @@
+[package]
+name = "rl-uniffi"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "UniFFI production Kotlin (Android) and Swift (iOS) bindings for Record Labs Rust core crates"
+
+[lib]
+name = "rl_uniffi"
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+[[bin]]
+name = "uniffi-bindgen"
+path = "src/bin/uniffi_bindgen.rs"
+
+[dependencies]
+rl-cache = { path = "../rl-cache" }
+rl-connect = { path = "../rl-connect" }
+rl-core = { path = "../rl-core" }
+rl-lyrics = { path = "../../rl-lyrics" }
+rl-media = { path = "../rl-media", default-features = false }
+rl-recognize = { path = "../rl-recognize" }
+rl-social = { path = "../rl-social" }
+rl-store = { path = "../rl-store" }
+rl-stream = { path = "../rl-stream" }
+rl-update = { path = "../rl-update" }
+rl-ytm = { path = "../rl-ytm" }
+serde_json = "1"
+uniffi = { version = "0.33", features = ["cli"] }

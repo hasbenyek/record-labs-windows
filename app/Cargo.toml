@@ -1,0 +1,32 @@
+[package]
+name = "rl-core-cli"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Front door for `rl-core-cli`: Rust owns the entry point, the original answers what is not ported yet"
+
+[[bin]]
+name = "rl-core-cli"
+path = "src/main.rs"
+
+[dependencies]
+base64 = "0.22"
+clap = "4"
+rl-cache = { path = "../crates/rl-cache" }
+rl-connect = { path = "../crates/rl-connect" }
+rl-core = { path = "../crates/rl-core" }
+rl-jvm = { path = "../crates/rl-jvm" }
+rl-lyrics = { path = "../rl-lyrics" }
+rl-media = { path = "../crates/rl-media" }
+rl-platform = { path = "../crates/rl-platform" }
+rl-recognize = { path = "../crates/rl-recognize" }
+rl-social = { path = "../crates/rl-social" }
+rl-store = { path = "../crates/rl-store" }
+rl-stream = { path = "../crates/rl-stream" }
+rl-update = { path = "../crates/rl-update" }
+rl-ytm = { path = "../crates/rl-ytm" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1"

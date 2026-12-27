@@ -1,0 +1,12 @@
+{
+  "schema": "rust-anything/app-cases@1",
+  "name": "rl-core-cli",
+  "run": [
+    "java",
+    "-Xmx512m",
+    "-cp",
+    "Z:/Record Labs Source Code/record-labs-kmp-latest/parity-harness/build/install/rl-core-cli/lib/*",
+    "com.recordlabs.parity.MainKt"
+  ],
+  "timeout_secs": 30
+}

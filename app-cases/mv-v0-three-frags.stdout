@@ -1,0 +1,1 @@
+{"parsed":{"durationMs":6000,"initLength":40,"fragments":[{"startMs":0,"offset":108},{"startMs":1500,"offset":508},{"startMs":3500,"offset":1008}],"posIndices":[0,0,1,1,2,2],"offsetIndices":[0,0,0,1,2,2],"fragmentEnds":[508,1008,1608]}}

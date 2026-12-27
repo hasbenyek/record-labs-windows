@@ -1,0 +1,1 @@
+{"startMs":10000,"text":"hello world","words":[{"text":"hello","startMs":10000,"endMs":10500,"trailingSpace":true},{"text":"world","startMs":10500,"endMs":11200,"trailingSpace":false}],"agent":"v1","isBackground":false,"endMs":11200}

@@ -1,0 +1,1 @@
+{"cookie": "SAPISID=s1; __Secure-1PAPISID=p1val; __Secure-3PAPISID=p3val", "origin": "https://www.youtube.com", "timestampSec": 1712345678, "plain": false, "setCookies": [], "response": {"error": {"code": "403"}}}

@@ -1,0 +1,1 @@
+{"paxsenixLrc":"[00:01.20]{agent:v1}Hello world\n<Hello:1.2:1.7|world:1.8:2.3>\n[00:01.90]{bg}Ooh\n<Ooh:1.9:2.5>\n[00:03.00]{bg}Yeah\n<Yeah:3.0:3.5>\n[00:04.00]{agent:v2}Echo\n<Echo:4.0:4.4>\n","richsyncLrc":"[00:01.00]a|b <c>\n<a/b:1.0:1.04|(c):1.01:2.5>","priority":1501021}

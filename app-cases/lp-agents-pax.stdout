@@ -1,0 +1,3 @@
+{"startMs":1000,"text":"first singer","words":[],"agent":"v1","isBackground":false,"endMs":null}
+{"startMs":2000,"text":"second singer","words":[],"agent":"v2","isBackground":false,"endMs":null}
+{"startMs":3000,"text":"three","words":[],"agent":"v12","isBackground":false,"endMs":null}

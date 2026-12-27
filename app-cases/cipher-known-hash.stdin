@@ -1,0 +1,1 @@
+{"playerJs": "b&&c.set(\"s\",encodeURIComponent(fnB(h))); c&&d.set(\"s\",encodeURIComponent(fnC(h)));", "knownHash": "abcd1234", "signatureCipher": "s=1&url=https%3A%2F%2Fex.com%2Fv", "sampleUrl": "https://ex.com/v?n=x&n=y", "newN": "z"}

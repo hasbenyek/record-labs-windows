@@ -1,0 +1,4 @@
+bin.name = "rl-core-cli"
+args = ["connect", "listen"]
+status.code = 0
+fs.sandbox = true

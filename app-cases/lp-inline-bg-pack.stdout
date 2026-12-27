@@ -1,0 +1,2 @@
+{"startMs":10000,"text":"main words","words":[{"text":"main","startMs":10000,"endMs":10400,"trailingSpace":true},{"text":"words","startMs":10400,"endMs":10800,"trailingSpace":true}],"agent":"v2","isBackground":false,"endMs":11600}
+{"startMs":10800,"text":"backing words","words":[{"text":"backing","startMs":10800,"endMs":11200,"trailingSpace":true},{"text":"words","startMs":11200,"endMs":11600,"trailingSpace":false}],"agent":"v2","isBackground":true,"endMs":11600}

@@ -1,0 +1,16 @@
+[package]
+name = "rl-ytm"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Record Labs YouTube Music & Apple Music metadata/artwork helpers (plus Wave 4 InnerTube)"
+
+[dependencies]
+regex = "1"
+rl-core = { path = "../rl-core" }
+rl-jvm = { path = "../rl-jvm" }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+unicode-normalization = "0.1"
+ureq = "3"
+url = "2"

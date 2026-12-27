@@ -1,0 +1,6 @@
+{"startMs":1000,"text":"lead","words":[],"agent":"v1","isBackground":false,"endMs":null}
+{"startMs":2000,"text":"first bg","words":[],"agent":"v1","isBackground":true,"endMs":null}
+{"startMs":3000,"text":"second bg","words":[],"agent":"v1","isBackground":true,"endMs":null}
+{"startMs":4000,"text":"third bg","words":[],"agent":"v1","isBackground":true,"endMs":null}
+{"startMs":5000,"text":"new lead","words":[],"agent":"v2","isBackground":false,"endMs":null}
+{"startMs":6000,"text":"plain after","words":[],"agent":"v2","isBackground":false,"endMs":null}

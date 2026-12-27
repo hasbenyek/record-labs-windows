@@ -1,0 +1,1 @@
+{"accountKeys": ["sync:abc||rest", "other:longvalue"], "secret": "fallback_secret_value", "plaintext": "hello unicode 🎵 world", "nonceBase64": "AQIDBAUGBwgJCgsM", "foreignBlobBase64": "AAAA"}

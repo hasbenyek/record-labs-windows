@@ -1,0 +1,28 @@
+# Maintainer: Record Labs <hasbenyek@users.noreply.github.com>
+# Prebuilt binary PKGBUILD for Arch Linux (AUR: record-labs-bin).
+pkgname=record-labs-bin
+pkgver=@VERSION@
+pkgrel=1
+pkgdesc="Record Labs Pure Rust Music Player (Iced 0.14 + wgpu + symphonia + MPRIS2)"
+arch=('x86_64')
+url="https://github.com/hasbenyek/record-labs-windows"
+license=('custom')
+depends=('alsa-lib' 'libxkbcommon' 'wayland' 'libx11' 'vulkan-icd-loader' 'xdg-utils')
+optdepends=(
+  'ffmpeg: music video and animated artwork playback'
+  'pipewire-alsa: shared microphone access for song recognition with PipeWire'
+  'pulseaudio-alsa: shared microphone access for song recognition with PulseAudio'
+  'zenity: GTK file chooser dialogs'
+  'kdialog: KDE file chooser dialogs'
+)
+provides=('record-labs')
+conflicts=('record-labs')
+options=('!strip' '!debug')
+source=("https://github.com/hasbenyek/record-labs-windows/releases/download/v${pkgver}/record-labs-${pkgver}-linux-x86_64.tar.xz")
+sha256sums=('@SHA256@')
+
+package() {
+  cp -a "${srcdir}/usr" "${pkgdir}/"
+  mkdir -p "${pkgdir}/usr/share/record-labs"
+  echo aur > "${pkgdir}/usr/share/record-labs/package-type"
+}

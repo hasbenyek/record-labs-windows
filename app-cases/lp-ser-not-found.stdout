@@ -1,0 +1,1 @@
+{"startMs":1000,"text":"abc","words":[{"text":"zz","startMs":1000,"endMs":1500,"trailingSpace":false},{"text":"abc","startMs":1500,"endMs":2000,"trailingSpace":false},{"text":"🎵","startMs":2000,"endMs":2500,"trailingSpace":false}],"agent":null,"isBackground":false,"endMs":2500}

@@ -1,0 +1,55 @@
+[package]
+name = "rl-platform"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Cross-platform OS platform integrations (WinRT SMTC/RFCOMM/WH_KEYBOARD_LL/DWM, Linux MPRIS + PiP ADR-010, macOS Now Playing, Browser CDP/Firefox login)"
+
+[dependencies]
+rl-core = { path = "../rl-core" }
+rl-media = { path = "../rl-media" }
+rusqlite = { version = "0.32", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tungstenite = "0.30"
+ureq = "3"
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni = "0.22"
+ndk-context = "0.1"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+x11rb = "0.13"
+zbus = { version = "5", features = ["blocking-api"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+souvlaki = "0.9"
+
+[build-dependencies]
+cc = "1"
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows = { version = "0.62", features = [
+    "Devices_Bluetooth_Rfcomm",
+    "Devices_Enumeration",
+    "Foundation",
+    "Media",
+    "Media_Playback",
+    "Networking_Sockets",
+    "Storage_Streams",
+    "Win32_Foundation",
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_Gdi",
+    "Win32_Media_MediaFoundation",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Power",
+    "Win32_System_Registry",
+    "Win32_System_Threading",
+    "Win32_System_Variant",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_PropertiesSystem",
+    "Win32_UI_WindowsAndMessaging",
+] }

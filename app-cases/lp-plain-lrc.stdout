@@ -1,0 +1,5 @@
+{"startMs":1000,"text":"First line","words":[],"agent":null,"isBackground":false,"endMs":null}
+{"startMs":5500,"text":"Second line","words":[],"agent":null,"isBackground":false,"endMs":null}
+{"startMs":7250,"text":"Colon before fraction","words":[],"agent":null,"isBackground":false,"endMs":null}
+{"startMs":62345,"text":"Third: three-digit ms","words":[],"agent":null,"isBackground":false,"endMs":null}
+{"startMs":6000000,"text":"Minutes over 99","words":[],"agent":null,"isBackground":false,"endMs":null}

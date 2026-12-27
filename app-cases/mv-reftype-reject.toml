@@ -1,0 +1,4 @@
+bin.name = "rl-core-cli"
+args = ["stream", "mv-parse"]
+status.code = 0
+fs.sandbox = true

@@ -1,0 +1,5 @@
+{"startMs":1000,"text":"one","words":[],"agent":null,"isBackground":false,"endMs":null}
+{"startMs":2000,"text":"two","words":[],"agent":null,"isBackground":false,"endMs":null}
+{"startMs":3000,"text":"three a","words":[],"agent":null,"isBackground":false,"endMs":null}
+{"startMs":3000,"text":"three b","words":[],"agent":null,"isBackground":false,"endMs":null}
+{"startMs":5000,"text":"five","words":[],"agent":null,"isBackground":false,"endMs":null}

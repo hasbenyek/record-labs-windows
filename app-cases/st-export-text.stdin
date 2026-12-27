@@ -1,0 +1,1 @@
+{"mode": "text", "name": "Roadtrip", "tracks": [{"id": "v1", "title": "Song 1", "artist": "Artist 1", "album": "", "durationMs": 0}, {"id": "v2", "title": "No Artist", "artist": "", "album": "", "durationMs": 0}], "link": "https://music.youtube.com/playlist?list=PL1", "extension": "txt"}

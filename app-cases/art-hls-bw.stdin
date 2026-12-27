@@ -1,0 +1,1 @@
+{"master": "#EXTM3U\n#EXT-X-STREAM-INF:AVERAGE-BANDWIDTH=1000,RESOLUTION=720x720,CODECS=\"avc1.42\"\na.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2000,RESOLUTION=720x720,CODECS=\"avc1.42\"\nb.m3u8", "media": "#EXTM3U\n#EXTINF:10,\nvideo.MP4", "url": "https://cdn.apple.com/v.mp4"}
